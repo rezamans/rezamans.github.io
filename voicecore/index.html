@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VoiceCore AI: a work queue for clinic voicemail | Reza Mansouri</title>
+<link rel="canonical" href="https://rezamansouri.net/voicecore/">
+<meta property="og:title" content="VoiceCore AI: a work queue for clinic voicemail">
+<meta property="og:description" content="A private voicemail workflow for multi-site clinics, with a working demo.">
+<meta property="og:url" content="https://rezamansouri.net/voicecore/">
+<meta property="og:type" content="article">
+<meta name="description" content="How I designed a private voicemail workflow for multi-site clinics, with local AI and people making every decision. Includes a working demo with fictional data.">
+<meta name="theme-color" content="#07111c">
+<style>
+:root{color-scheme:dark;--bg:#07111c;--panel:#0d1b29;--line:#1b3445;--text:#f2f8fb;--muted:#9bb0c0;--cyan:#62e5df;--lime:#c0f27c;--max:1160px;--ease-out:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(ellipse at 80% 5%,#143044 0,transparent 32%),var(--bg);color:var(--text);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}
+button{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--cyan);color:#07151d;padding:10px 14px;border-radius:8px;z-index:5}
+.skip:focus{left:16px}
+.wrap{width:min(calc(100% - 44px),var(--max));margin:auto}
+.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #ffffff10;font-size:14px}
+.brand{display:flex;gap:12px;align-items:center;font-weight:700;text-decoration:none}
+.mono{width:38px;height:38px;border:1px solid #62e5df75;display:grid;place-items:center;color:var(--cyan);border-radius:11px;font-weight:800}
+.back{color:#afc1cf;text-decoration:none;padding:10px 0}
+h1,h2,h3{text-wrap:balance}
+h1{font-size:clamp(42px,6.4vw,78px);line-height:1.02;letter-spacing:-.055em;margin:0 0 24px;font-weight:720;max-width:13ch}
+h2{font-size:clamp(28px,3.6vw,42px);line-height:1.15;letter-spacing:-.04em;margin:0 0 16px}
+h3{font-size:19px;line-height:1.35;margin:0 0 8px}
+p{margin:0 0 16px;max-width:66ch}
+.muted{color:var(--muted)}
+.lead{font-size:18px;line-height:1.75;color:#b4c5d2;max-width:54ch;margin-bottom:28px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding:84px 0 88px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:8px;background:var(--cyan);color:#07151d;font-weight:700;border:1px solid var(--cyan);text-decoration:none;cursor:pointer;transition:transform 160ms var(--ease-out),background-color 160ms ease}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:none;color:var(--text);border-color:#365264}
+.btn[disabled]{opacity:.45;cursor:default}
+.facts{display:grid;gap:0;margin:0}
+.facts div{padding:18px 0;border-top:1px solid var(--line)}
+.facts dt{color:var(--muted);font-size:14px}
+.facts dd{margin:2px 0 0;font-size:17px}
+.wave{display:block;width:100%;height:auto;margin:0 0 20px}
+.wave path{stroke:var(--cyan);stroke-width:5;stroke-linecap:round}
+section{padding:80px 0;border-top:1px solid #ffffff10}
+.two{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+.demo{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden;margin-top:32px}
+.queue{border-right:1px solid var(--line);list-style:none;margin:0;padding:0}
+.queue button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:20px 22px;cursor:pointer;transition:background-color 120ms ease}
+.queue button[aria-pressed=true]{background:#123244}
+.queue button:focus-visible{outline-offset:-3px}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.queue strong{font-weight:650}
+.queue span,.queue small{display:block;font-size:14px;color:var(--muted)}
+.queue .row{display:flex}
+.row .state{color:var(--cyan);white-space:nowrap}
+.row .state.done{color:var(--lime)}
+.detail{padding:28px;min-height:430px;display:flex;flex-direction:column}
+.msg{font-size:18px;line-height:1.6;margin:18px 0 22px;padding:18px 20px;background:#0a1622;border-radius:10px;max-width:none}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin:0 0 24px;font-size:15px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.log{min-height:52px;margin:18px 0 0;color:var(--muted);font-size:15px}
+.path{list-style:none;margin:32px 0 0;padding:0;counter-reset:s}
+.path li{display:grid;grid-template-columns:240px 1fr;gap:32px;padding:22px 0;border-top:1px solid var(--line)}
+.path p{margin:0;color:var(--muted)}
+.who{font-size:14px;color:var(--cyan);display:block;font-weight:400}
+.who.person{color:var(--lime)}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:40px 56px;margin-top:32px}
+.choices p{color:var(--muted);margin:0}
+.limits{margin:0;padding-left:20px}
+.limits li{margin-bottom:12px}
+footer{padding:28px 0 40px;border-top:1px solid #ffffff10;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media (hover:hover) and (pointer:fine){.btn:hover:not([disabled]){background:#8bf0eb}.btn.ghost:hover:not([disabled]){background:#12283a}.queue button:hover{background:#102739}.back:hover,footer a:hover{color:var(--cyan)}}
+@media (prefers-reduced-motion:no-preference){.wave path{animation:rise 700ms var(--ease-out) both}@keyframes rise{from{opacity:0;transform:scaleY(.4)}}.wave path{transform-origin:center;transform-box:fill-box}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:active{transform:none}}
+@media (max-width:820px){.hero,.two,.demo{grid-template-columns:minmax(0,1fr)}.hero{gap:40px;padding:56px 0 64px}.two{gap:12px}.queue{border-right:0}.choices{grid-template-columns:1fr;gap:28px}.path li{grid-template-columns:1fr;gap:4px}section{padding:60px 0}.detail{padding:22px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="nav"><a class="brand" href="https://rezamansouri.net/"><span class="mono" aria-hidden="true">RM</span>Reza Mansouri</a><a class="back" href="https://rezamansouri.net/#projects">All projects</a></header>
+<main id="main">
+
+<div class="hero">
+<div>
+<h1>A work queue for clinic voicemail</h1>
+<p class="lead">VoiceCore AI takes voicemails out of a shared mailbox and gives each one a clinic, an owner and a status. I designed and built it for a multi-site clinic network.</p>
+<a class="btn" href="#demo">Try the demo</a>
+</div>
+<div>
+<svg class="wave" viewBox="0 0 400 120" fill="none" aria-hidden="true"><path d="M6 54v12M20 48v24M34 36v48M48 18v84M62 6v108M76 24v72M90 40v40M104 50v20M118 55v10M132 44v32M146 26v68M160 40v40M174 52v16M188 56v8M202 50v20M216 32v56M230 14v92M244 30v60M258 46v28M272 54v12M286 56v8M300 42v36M314 22v76M328 38v44M342 50v20M356 55v10M370 48v24M384 54v12"/></svg>
+<dl class="facts">
+<div><dt>My role</dt><dd>Design, build, security and deployment</dd></div>
+<div><dt>Status</dt><dd>Preparing for a first pilot</dd></div>
+<div><dt>Built with</dt><dd>Python, FastAPI, SQLite, Whisper, Ollama, Docker, Google Cloud</dd></div>
+</dl>
+</div>
+</div>
+
+<section class="two">
+<h2>An inbox stores messages. It does not run the work.</h2>
+<div>
+<p>When many clinics share one voicemail mailbox, simple questions get hard. Who is calling this patient back? What do they need? Did anyone finish it?</p>
+<p>An email has no owner and no due time. Two people can return the same call, or nobody does. I wanted staff to open one screen and know exactly what to do next.</p>
+</div>
+</section>
+
+<section id="demo">
+<h2>Handle a message yourself</h2>
+<p class="muted">This is a small copy of the workflow. Every name, clinic and message is fictional, and nothing you do here is saved.</p>
+<div class="demo">
+<ul class="queue" id="queue" aria-label="Voicemail queue"></ul>
+<div class="detail" id="detail"></div>
+</div>
+<noscript><p>The demo needs JavaScript. The steps below describe the same workflow.</p></noscript>
+</section>
+
+<section>
+<h2>From voicemail to finished request</h2>
+<ol class="path">
+<li><h3><span class="who">Automatic</span>Find the clinic</h3><p>VoiceCore reads the mailbox and routes each message by its clinic label. If the label is unclear, a person decides.</p></li>
+<li><h3><span class="who">Automatic</span>Get the text</h3><p>It uses the text in the voicemail email. If there is none, a speech model on the same server transcribes the recording.</p></li>
+<li><h3><span class="who">Automatic</span>Suggest a type</h3><p>Booking, refill, referral, callback and others. It is only a suggestion until someone confirms it.</p></li>
+<li><h3><span class="who person">Staff</span>Confirm and call</h3><p>One person takes the request, checks the recording if needed, calls, and records the outcome.</p></li>
+<li><h3><span class="who person">Staff</span>Follow up or close</h3><p>No answer? Set a reminder. When it is due, it comes back to the front.</p></li>
+</ol>
+</section>
+
+<section>
+<h2>Four choices that shaped it</h2>
+<div class="choices">
+<div><h3>Keep the AI on our own server</h3><p>Voicemails can hold health information. Running smaller models locally means messages do not go to an outside AI service. The cost is slower processing and less polished text.</p></div>
+<div><h3>Read text first, audio second</h3><p>When the voicemail email already includes usable text, there is no need to transcribe it again. That saves computing time, and staff can still play the original recording.</p></div>
+<div><h3>Read-only access to email</h3><p>VoiceCore cannot delete, move or send mail. If it stops working, the mailbox is exactly as it was.</p></div>
+<div><h3>Leaders see counts, not patients</h3><p>Staff see messages for their own clinics. Leadership and IT accounts see totals only. The server enforces this, not the screen.</p></div>
+</div>
+</section>
+
+<section class="two">
+<h2>Where it stops</h2>
+<ul class="limits">
+<li>It does not judge medical urgency.</li>
+<li>It does not call, text or email patients.</li>
+<li>It does not book or cancel appointments.</li>
+<li>Its text and suggestions can be wrong, so people confirm them.</li>
+<li>There are no results to report yet. The pilot will show whether teams finish faster and miss less.</li>
+</ul>
+</section>
+
+<section class="two">
+<h2>How I built it</h2>
+<div>
+<p>I bring more than 15 years in IT and networking, and I used AI coding tools for much of the programming. They made me faster. Deciding who may see what, and what the system must never do, stayed with me.</p>
+<p>We built it from our own need, before looking for products like it. I later found companies working on the same problem, which told me the need is real.</p>
+<p style="margin-top:28px"><a class="btn ghost" href="mailto:r.mansouri7@gmail.com">Email me about it</a></p>
+<p class="muted">r.mansouri7@gmail.com</p>
+</div>
+</section>
+
+</main>
+<footer><span>© Reza Mansouri</span><a href="https://rezamansouri.net/">rezamansouri.net</a></footer>
+</div>
+<script>
+const items=[
+{name:'Alex Rivers',clinic:'Harbour Clinic',time:'9:04 a.m.',phone:'(604) 555-0111',type:'Prescription refill',text:'Hi, this is Alex Rivers. I am almost out of my prescription and need a refill. Could someone call me back today?',stage:0,log:''},
+{name:'Sam Okafor',clinic:'Cedar Clinic',time:'9:17 a.m.',phone:'(604) 555-0122',type:'Appointment booking',text:'Good morning, I would like to book a visit next week. Mornings work best for me. Thank you.',stage:0,log:''},
+{name:'Jamie Lin',clinic:'Harbour Clinic',time:'9:32 a.m.',phone:'(604) 555-0133',type:'Referral question',text:'Hello, I am calling to ask whether my referral was sent. I have not heard anything yet.',stage:0,log:''}];
+const stages=['Pending review','In progress','Follow-up','Completed'];
+const start='Read the message, then confirm the request type.';
+let cur=0;
+const q=document.getElementById('queue'),d=document.getElementById('detail');
+q.innerHTML=items.map((m,i)=>`<li><button type="button" data-i="${i}"><span class="row"><strong style="color:var(--text)">${m.name}</strong><small class="state"></small></span><span class="kind"></span><small>${m.clinic}, ${m.time}</small></button></li>`).join('');
+d.innerHTML='<div class="row"><h3 id="dn"></h3><small class="state" id="ds"></small></div><p class="msg" id="dm"></p><dl class="kv"><dt>Suggested type</dt><dd id="dt"></dd><dt>Callback number</dt><dd id="dp"></dd></dl><div class="acts" id="da"></div><p class="log" id="dl" role="status"></p>';
+const $=id=>document.getElementById(id);
+const acts=[[['Confirm type and start',1,'You own this request now. Next, call the patient.']],
+[['Answered, complete',3,'Closed. It now counts in the daily report.'],['No answer, follow up',2,'Reminder set for two hours from now.']],
+[['Call again',1,'Back in progress. The earlier call stays in the history.']],
+[['Reopen',0,'Reopened and waiting for review.']]];
+function draw(focus){
+ const m=items[cur];
+ q.querySelectorAll('button').forEach((b,i)=>{b.setAttribute('aria-pressed',i===cur);const s=b.querySelector('.state');s.textContent=stages[items[i].stage];s.classList.toggle('done',items[i].stage===3);b.querySelector('.kind').textContent=items[i].type});
+ $('dn').textContent=m.name;$('ds').textContent=stages[m.stage];$('ds').classList.toggle('done',m.stage===3);
+ $('dm').textContent=m.text;$('dt').textContent=m.type+(m.stage?' (confirmed)':'');$('dp').textContent=m.phone;
+ $('dl').textContent=m.log||start;
+ $('da').replaceChildren(...acts[m.stage].map((a,i)=>{const b=document.createElement('button');b.type='button';b.className='btn'+(i||m.stage===3?' ghost':'');b.textContent=a[0];b.onclick=()=>{m.stage=a[1];m.log=a[2];draw(true)};return b}));
+ if(focus)$('da').firstChild.focus({preventScroll:true});
+}
+q.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;draw();if(matchMedia('(max-width:820px)').matches)d.scrollIntoView({block:'nearest'})});
+draw();
+</script>
+</body>
+</html>
