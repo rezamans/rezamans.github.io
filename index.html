@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#0a1118">
 <meta name="description" content="Reza Mansouri — enterprise IT leadership, network infrastructure, endpoint management, and automation in Vancouver, British Columbia.">
 <link rel="canonical" href="https://rezamansouri.net/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title>Reza Mansouri — Enterprise IT Leadership</title>
 <style>
 :root{color-scheme:dark;--ink:#0a1118;--deep:#0b141d;--surface:#111e28;--text:#f6f8f7;--muted:#a5b4bf;--accent:#76e0d0;--line:#293944;--light:#edeee8;--darktext:#16262d;--darkmuted:#52636a;--max:1240px;--ease:cubic-bezier(.2,.75,.25,1)}
@@ -42,32 +43,30 @@ h1 em{font-style:normal;color:var(--accent)}
 .btn{display:inline-flex;min-height:49px;align-items:center;justify-content:center;gap:10px;border:1px solid transparent;border-radius:6px;padding:12px 19px;background:var(--accent);color:#081b1a;font-weight:720;line-height:1.3;transition:transform .22s var(--ease),background .22s,color .22s,border-color .22s}
 .btn:hover{background:#a3f2e6;transform:translateY(-2px)}.btn.secondary{background:transparent;color:var(--text);border-color:#50626a}.btn.secondary:hover{border-color:var(--accent);color:var(--accent);background:#76e0d00b}
 .arrow{font-size:1.05em;line-height:1}
-.hero-model{position:relative;min-width:0;align-self:stretch;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(145deg,#111f29b8,#0a131bab);border:1px solid #344b55;border-radius:14px;padding:18px 18px 16px;box-shadow:0 22px 80px #0004;overflow:hidden}
+.hero-model{position:relative;min-width:0;align-self:stretch;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(145deg,#111f294d,#0a131b33);border:1px solid #344b5566;border-radius:14px;padding:18px 18px 16px;overflow:hidden}
 .model-header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:6px 7px;font-size:.8rem;color:var(--muted)}
 .model-header strong{font-weight:600;color:var(--text)}.model-header span{font-size:.72rem;text-align:right}
-.scene{height:316px;position:relative;perspective:900px;overflow:hidden;display:grid;place-items:center;isolation:isolate;margin:0 -6px}
-.scene::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,#2a5a5b83,transparent 66%);z-index:-1}
-.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0d171d 0,transparent 16%,transparent 85%,#0e1b235e 100%);pointer-events:none;z-index:4}
-.isostack{position:relative;width:298px;height:280px;transform:translate(0,-4px);transition:transform .65s var(--ease)}
-.scene:hover .isostack{transform:translate(2px,-9px) rotate(-2deg)}
-.axis{position:absolute;left:50%;top:14px;bottom:23px;width:1px;background:linear-gradient(transparent,#81e7d3aa,transparent);box-shadow:0 0 14px #76e0d066;transform:translateX(-50%);z-index:0}
-.plane{position:absolute;left:50%;top:var(--y);width:220px;height:154px;transform:translate(-50%,-50%) rotateX(57deg) rotateZ(-34deg);border:1px solid #5f8b8f82;background:linear-gradient(145deg,#1d333e,#132a35);box-shadow:0 10px 0 #12212d,0 11px 0 #5c85977d,0 26px 24px #0008;transition:transform .5s var(--ease),background .5s,border-color .5s,box-shadow .5s;transform-style:preserve-3d}
-.plane::before{content:"";position:absolute;inset:13px;border:1px solid #95c8c537;background:repeating-linear-gradient(90deg,transparent 0 26px,#b5e2db11 26px 27px),repeating-linear-gradient(0deg,transparent 0 26px,#b5e2db11 26px 27px)}
-.plane::after{content:"";position:absolute;left:15%;right:15%;top:50%;height:1px;background:#9ed7d587;transform:rotate(-8deg);box-shadow:0 0 8px #9ed7d540}
-.plane.active{transform:translate(-50%,-58%) rotateX(57deg) rotateZ(-34deg);border-color:#a5ffed;background:linear-gradient(140deg,#2b6661,#183c46);box-shadow:0 10px 0 #163d45,0 11px 0 #76e0d0,0 0 0 2px #76e0d04d,0 24px 35px #0b1d21b0}
-.plane.active::before{border-color:#b8f6ee7d}
-.node{position:absolute;width:26px;height:26px;border:1px solid #81bbb8;background:#23454d;box-shadow:0 5px 0 #0e222c,0 6px 0 #71a5a57d;transform:translateZ(10px);z-index:3}
-.node.big{width:46px;height:38px;background:linear-gradient(140deg,#89e4d2,#3d9492);border-color:#c1fff3;box-shadow:0 8px 0 #20545a,0 10px 0 #082626,0 0 20px #7ee4cf55}
-.node.n1{left:18%;top:22%}.node.n2{right:18%;top:22%}.node.n3{left:22%;bottom:18%}.node.n4{right:15%;bottom:20%}.node.n5{left:42%;top:38%}
-.layer-tag{position:absolute;color:#c3d5d8;font-size:.72rem;font-weight:600;left:0;top:var(--ty);width:94px;text-align:left;pointer-events:none}
-.layer-tag::after{content:"";display:inline-block;width:25px;height:1px;background:#60838b;vertical-align:middle;margin-left:5px}
-.layer-tag.right{left:auto;right:0;text-align:right}.layer-tag.right::after{display:none}.layer-tag.right::before{content:"";display:inline-block;width:25px;height:1px;background:#60838b;vertical-align:middle;margin-right:5px}
-.model-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:3px 0 0}
-.model-btn{border:1px solid #344a55;background:#132330;border-radius:5px;padding:9px 4px;font-size:.74rem;color:#b8cbd0;text-align:center;font-weight:610;min-height:43px;transition:background .2s,border-color .2s,color .2s}
-.model-btn:hover{border-color:var(--accent);color:var(--text)}
-.model-btn[aria-pressed="true"]{border-color:var(--accent);background:#234840;color:#d8fff7}
-.model-caption{min-height:57px;padding:12px 6px 0;font-size:.82rem;color:#bacbd0;line-height:1.5}
-.model-caption strong{display:block;color:#f5f9f9;font-weight:650;margin-bottom:3px}.model-btn:focus-visible{outline-offset:2px}
+.net{display:block;width:100%;height:auto;margin:10px 0 6px}
+.net-link{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.net-hit{stroke:transparent;stroke-width:44}
+.net-line{stroke:#60838b;stroke-width:2;transition:stroke-width .16s,stroke .16s}
+.net-cut{display:none;fill:none;stroke:var(--text);stroke-width:4}
+.net-link[aria-pressed="true"] .net-line{stroke-dasharray:2 9}
+.net-link[aria-pressed="true"] .net-cut{display:block}
+.net-link:focus-visible .net-hit{stroke:#76e0d040;stroke-width:26}
+.net-route{fill:none;stroke:var(--accent);stroke-width:6;stroke-linejoin:round;pointer-events:none;stroke-dasharray:1}
+#net-packets{pointer-events:none;fill:var(--text);stroke:var(--ink);stroke-width:2.5}
+.net-node{pointer-events:none;font-size:18px;font-weight:650}
+.net-node circle,.net-node rect{fill:#132330;stroke:#60838b;stroke-width:2;transition:fill .2s,stroke .2s}
+.net-node text{fill:#c3d5d8}
+.net-node.on circle,.net-node.on rect{fill:var(--accent);stroke:var(--accent)}
+.net-node.on text:not(.net-end){fill:#081b1a}
+.model-caption{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;min-height:62px;padding:12px 6px 0;font-size:.88rem;color:#bacbd0;line-height:1.5}
+.model-caption strong{display:block;color:#f5f9f9;font-weight:650;margin-bottom:3px}
+.net-reset{flex:none;min-height:40px;padding:7px 13px;border:1px solid #40545d;border-radius:6px;background:none;font-size:.82rem;transition:border-color .2s,color .2s}
+.net-reset:hover{border-color:var(--accent);color:var(--accent)}.net-reset:disabled{visibility:hidden}
+@media(hover:hover) and (pointer:fine){.net-link:hover .net-line{stroke:var(--accent);stroke-width:5}}
+@media(max-width:780px){.net-node{font-size:22px}}
 .facts{display:grid;grid-template-columns:1fr 1.25fr 1fr;padding:0 0 41px;max-width:900px;border-top:1px solid #ffffff16;margin-top:3px}
 .fact{padding:26px 25px 0 0;min-width:0}.fact+.fact{border-left:1px solid #ffffff1c;padding-left:25px}
 .fact strong{display:block;font-size:clamp(1.15rem,2.1vw,1.7rem);font-weight:650;letter-spacing:-.035em;line-height:1.2;color:var(--text)}
@@ -157,12 +156,11 @@ h1 em{font-style:normal;color:var(--accent)}
 .footer a:hover{color:var(--accent)}.footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#657b82}
 .reveal{opacity:1;transform:none}
 @media (min-width:900px){.reveal.is-pending{opacity:0;transform:translateY(18px);transition:opacity .62s var(--ease),transform .62s var(--ease)}.reveal.is-pending.in{opacity:1;transform:none}}
-@media(max-width:1020px){.wrap{width:min(calc(100% - 64px),var(--max))}.nav-links{gap:18px}.hero{gap:22px;min-height:0;padding:65px 0 38px}.hero h1{font-size:clamp(3.2rem,6.4vw,5.5rem)}.hero-model{padding:12px}.scene{height:295px}.isostack{transform:scale(.88)}.scene:hover .isostack{transform:scale(.88) translateY(-4px)}.featured{gap:24px;padding:28px}.approach-grid{gap:45px}.section{padding:84px 0}}
-@media(max-width:780px){.wrap{width:calc(100% - 40px)}.nav-inner{flex-wrap:wrap;min-height:0;padding:15px 0;gap:15px}.brand{font-size:.94rem}.mark{width:36px;height:36px}.brand small{font-size:.66rem}.nav-links{width:auto;margin-left:auto;gap:14px;font-size:.82rem;flex-wrap:wrap}.nav-contact{padding:8px 10px}.hero{grid-template-columns:1fr;padding:50px 0 28px;gap:35px}.hero h1{font-size:clamp(3.2rem,10.1vw,5.8rem)}.eyebrow{margin-bottom:20px;font-size:.79rem}.hero-copy .lead{margin-top:20px}.hero-model{align-self:auto;min-height:0;padding:16px}.scene{height:305px}.isostack{transform:scale(1)}.scene:hover .isostack{transform:translateY(-4px)}.facts{padding-bottom:32px}.fact{padding:20px 11px 0 0}.fact+.fact{padding-left:10px}.fact strong{font-size:1.17rem}.fact span{font-size:.75rem}.section{padding:65px 0}.section-top{display:block;margin-bottom:27px}.section-top p{margin-top:15px;font-size:.98rem}.section-label{font-size:.82rem;margin-bottom:10px}.featured{grid-template-columns:1fr;gap:27px;padding:23px}.featured h3{font-size:2.65rem}.project-grid{grid-template-columns:1fr;gap:15px;margin-top:15px}.project{padding:20px}.project .project-visual{height:auto;min-height:170px;max-height:none;aspect-ratio:16/10}.project .project-visual.tab{aspect-ratio:2.35/1;min-height:0}.practice-row{grid-template-columns:1fr;gap:11px;padding:24px 0}.practice-row h3{font-size:1.6rem}.practice-row p{font-size:.98rem}.approach-grid{grid-template-columns:1fr;gap:30px}.stack-note{margin-top:22px}.highlights{grid-template-columns:1fr}.contact-section{padding:65px 0 34px}.contact-band{grid-template-columns:1fr;gap:22px;padding-top:28px}.contact-actions{justify-content:flex-start}.footer{flex-wrap:wrap;gap:15px;align-items:start}.footer-links{gap:15px}}
-@media(max-width:430px){.wrap{width:calc(100% - 32px)}.nav-inner{gap:14px}.nav-links{width:100%;justify-content:space-between;gap:8px}.nav-contact{padding:7px 9px}.hero{padding-top:43px;gap:26px}.hero h1{font-size:clamp(2.85rem,11.3vw,4.4rem)}.hero-copy .lead{font-size:1rem}.actions{margin-top:23px;gap:9px}.btn{padding:11px 14px;font-size:.91rem}.hero-model{padding:10px}.scene{height:272px}.isostack{transform:scale(.85)}.scene:hover .isostack{transform:scale(.85)}.layer-tag{font-size:.65rem;width:78px}.model-header{padding:5px 3px}.model-header span{font-size:.67rem}.model-btn{font-size:.67rem;padding:9px 1px}.model-caption{font-size:.78rem;padding-inline:2px}.fact strong{font-size:1.05rem}.fact span{font-size:.7rem}.fact{padding-right:7px}.fact+.fact{padding-left:8px}.featured{padding:18px}.preview-body{grid-template-columns:1fr;padding:10px;min-height:0}.queue{display:none}.detail{min-height:157px}.preview-top{padding:10px}.preview-label{font-size:.65rem}.workflow-tabs{padding:10px 10px 0}.featured h3{font-size:2.3rem}.project{padding:17px}.tags{gap:6px 8px}.tags span:not(:last-child)::after{margin-left:8px}.footer-links{gap:12px}}
-@media(max-width:430px){.layer-tag{display:none}.model-caption{min-height:62px}}
-@media(max-width:365px){.model-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.model-btn{font-size:.79rem}.facts{grid-template-columns:1fr 1fr;row-gap:13px}.fact:last-child{border-left:0;padding-left:0;grid-column:1/-1;padding-top:0}.nav-links{font-size:.76rem}.nav-contact{padding:7px}.hero h1{font-size:2.85rem}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.reveal.is-pending{opacity:1!important;transform:none!important}.scene:hover .isostack{transform:none}.project-visual:hover img,.btn:hover{transform:none}}
+@media(max-width:1020px){.wrap{width:min(calc(100% - 64px),var(--max))}.nav-links{gap:18px}.hero{gap:22px;min-height:0;padding:65px 0 38px}.hero h1{font-size:clamp(3.2rem,6.4vw,5.5rem)}.hero-model{padding:12px}.featured{gap:24px;padding:28px}.approach-grid{gap:45px}.section{padding:84px 0}}
+@media(max-width:780px){.wrap{width:calc(100% - 40px)}.nav-inner{flex-wrap:wrap;min-height:0;padding:15px 0;gap:15px}.brand{font-size:.94rem}.mark{width:36px;height:36px}.brand small{font-size:.66rem}.nav-links{width:auto;margin-left:auto;gap:14px;font-size:.82rem;flex-wrap:wrap}.nav-contact{padding:8px 10px}.hero{grid-template-columns:1fr;padding:50px 0 28px;gap:35px}.hero h1{font-size:clamp(3.2rem,10.1vw,5.8rem)}.eyebrow{margin-bottom:20px;font-size:.79rem}.hero-copy .lead{margin-top:20px}.hero-model{align-self:auto;min-height:0;padding:16px}.facts{padding-bottom:32px}.fact{padding:20px 11px 0 0}.fact+.fact{padding-left:10px}.fact strong{font-size:1.17rem}.fact span{font-size:.75rem}.section{padding:65px 0}.section-top{display:block;margin-bottom:27px}.section-top p{margin-top:15px;font-size:.98rem}.section-label{font-size:.82rem;margin-bottom:10px}.featured{grid-template-columns:1fr;gap:27px;padding:23px}.featured h3{font-size:2.65rem}.project-grid{grid-template-columns:1fr;gap:15px;margin-top:15px}.project{padding:20px}.project .project-visual{height:auto;min-height:170px;max-height:none;aspect-ratio:16/10}.project .project-visual.tab{aspect-ratio:2.35/1;min-height:0}.practice-row{grid-template-columns:1fr;gap:11px;padding:24px 0}.practice-row h3{font-size:1.6rem}.practice-row p{font-size:.98rem}.approach-grid{grid-template-columns:1fr;gap:30px}.stack-note{margin-top:22px}.highlights{grid-template-columns:1fr}.contact-section{padding:65px 0 34px}.contact-band{grid-template-columns:1fr;gap:22px;padding-top:28px}.contact-actions{justify-content:flex-start}.footer{flex-wrap:wrap;gap:15px;align-items:start}.footer-links{gap:15px}}
+@media(max-width:430px){.wrap{width:calc(100% - 32px)}.nav-inner{gap:14px}.nav-links{width:100%;justify-content:space-between;gap:8px}.nav-contact{padding:7px 9px}.hero{padding-top:43px;gap:26px}.hero h1{font-size:clamp(2.85rem,11.3vw,4.4rem)}.hero-copy .lead{font-size:1rem}.actions{margin-top:23px;gap:9px}.btn{padding:11px 14px;font-size:.91rem}.hero-model{padding:10px}.model-header{padding:5px 3px}.model-header span{font-size:.67rem}.model-caption{font-size:.78rem;padding-inline:2px}.fact strong{font-size:1.05rem}.fact span{font-size:.7rem}.fact{padding-right:7px}.fact+.fact{padding-left:8px}.featured{padding:18px}.preview-body{grid-template-columns:1fr;padding:10px;min-height:0}.queue{display:none}.detail{min-height:157px}.preview-top{padding:10px}.preview-label{font-size:.65rem}.workflow-tabs{padding:10px 10px 0}.featured h3{font-size:2.3rem}.project{padding:17px}.tags{gap:6px 8px}.tags span:not(:last-child)::after{margin-left:8px}.footer-links{gap:12px}}
+@media(max-width:365px){.facts{grid-template-columns:1fr 1fr;row-gap:13px}.fact:last-child{border-left:0;padding-left:0;grid-column:1/-1;padding-top:0}.nav-links{font-size:.76rem}.nav-contact{padding:7px}.hero h1{font-size:2.85rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.reveal.is-pending{opacity:1!important;transform:none!important}.project-visual:hover img,.btn:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -188,24 +186,29 @@ h1 em{font-style:normal;color:var(--accent)}
 </div>
 </div>
 <figure class="hero-model" style="margin:0">
-<div class="model-header"><strong>Enterprise Infrastructure</strong><span>Interactive model</span></div>
-<div class="scene" aria-hidden="true">
-<div class="layer-tag" style="--ty:14%">Governance</div><div class="layer-tag right" style="--ty:32%">Network</div><div class="layer-tag" style="--ty:55%">Endpoints</div><div class="layer-tag right" style="--ty:76%">Systems</div>
-<div class="isostack">
-<div class="axis"></div>
-<div class="plane" data-plane="systems" style="--y:82%;z-index:1"><span class="node n1"></span><span class="node n2"></span><span class="node big n5"></span></div>
-<div class="plane" data-plane="endpoints" style="--y:61%;z-index:2"><span class="node n1"></span><span class="node n2"></span><span class="node n3"></span><span class="node n4"></span></div>
-<div class="plane" data-plane="network" style="--y:40%;z-index:3"><span class="node big n5"></span><span class="node n1"></span><span class="node n4"></span></div>
-<div class="plane active" data-plane="governance" style="--y:19%;z-index:4"><span class="node big n5"></span><span class="node n1"></span><span class="node n2"></span></div>
-</div>
-</div>
-<div class="model-controls" role="group" aria-label="Infrastructure layers">
-<button type="button" class="model-btn" data-layer="governance" aria-pressed="true">Governance</button>
-<button type="button" class="model-btn" data-layer="network" aria-pressed="false">Network</button>
-<button type="button" class="model-btn" data-layer="endpoints" aria-pressed="false">Endpoints</button>
-<button type="button" class="model-btn" data-layer="systems" aria-pressed="false">Systems</button>
-</div>
-<figcaption class="model-caption" id="model-caption" aria-live="polite"><strong>Governance</strong><span>Standards, lifecycle planning, documentation and access policy.</span></figcaption>
+<div class="model-header"><strong>Network resilience</strong><span>Interactive model</span></div>
+<svg class="net" viewBox="0 40 600 400" role="group" aria-label="Example network. Select a link to cut or restore it.">
+<g class="net-link" role="button" tabindex="0" aria-pressed="false" aria-label="Cut the link from your sites to R1" data-a="site" data-b="r1" data-cost="10"><line class="net-hit" x1="62" y1="240" x2="190" y2="84"/><line class="net-line" x1="62" y1="240" x2="190" y2="84"/><path class="net-cut" d="M117 153l18 18m0-18l-18 18"/></g>
+<g class="net-link" role="button" tabindex="0" aria-pressed="false" aria-label="Cut the link from your sites to R3" data-a="site" data-b="r3" data-cost="30"><line class="net-hit" x1="62" y1="240" x2="300" y2="240"/><line class="net-line" x1="62" y1="240" x2="300" y2="240"/><path class="net-cut" d="M172 231l18 18m0-18l-18 18"/></g>
+<g class="net-link" role="button" tabindex="0" aria-pressed="false" aria-label="Cut the link from your sites to R2" data-a="site" data-b="r2" data-cost="15"><line class="net-hit" x1="62" y1="240" x2="190" y2="396"/><line class="net-line" x1="62" y1="240" x2="190" y2="396"/><path class="net-cut" d="M117 309l18 18m0-18l-18 18"/></g>
+<g class="net-link" role="button" tabindex="0" aria-pressed="false" aria-label="Cut the link from R1 to R4" data-a="r1" data-b="r4" data-cost="10"><line class="net-hit" x1="190" y1="84" x2="410" y2="84"/><line class="net-line" x1="190" y1="84" x2="410" y2="84"/><path class="net-cut" d="M291 75l18 18m0-18l-18 18"/></g>
+<g class="net-link" role="button" tabindex="0" aria-pressed="false" aria-label="Cut the link from R1 to R3" data-a="r1" data-b="r3" data-cost="5"><line class="net-hit" x1="190" y1="84" x2="300" y2="240"/><line class="net-line" x1="190" y1="84" x2="300" y2="240"/><path class="net-cut" d="M236 153l18 18m0-18l-18 18"/></g>
+<g class="net-link" role="button" tabindex="0" aria-pressed="false" aria-label="Cut the link from R2 to R3" data-a="r2" data-b="r3" data-cost="5"><line class="net-hit" x1="190" y1="396" x2="300" y2="240"/><line class="net-line" x1="190" y1="396" x2="300" y2="240"/><path class="net-cut" d="M236 309l18 18m0-18l-18 18"/></g>
+<g class="net-link" role="button" tabindex="0" aria-pressed="false" aria-label="Cut the link from R2 to R5" data-a="r2" data-b="r5" data-cost="10"><line class="net-hit" x1="190" y1="396" x2="410" y2="396"/><line class="net-line" x1="190" y1="396" x2="410" y2="396"/><path class="net-cut" d="M291 387l18 18m0-18l-18 18"/></g>
+<g class="net-link" role="button" tabindex="0" aria-pressed="false" aria-label="Cut the link from R3 to R4" data-a="r3" data-b="r4" data-cost="10"><line class="net-hit" x1="300" y1="240" x2="410" y2="84"/><line class="net-line" x1="300" y1="240" x2="410" y2="84"/><path class="net-cut" d="M346 153l18 18m0-18l-18 18"/></g>
+<g class="net-link" role="button" tabindex="0" aria-pressed="false" aria-label="Cut the link from R3 to R5" data-a="r3" data-b="r5" data-cost="10"><line class="net-hit" x1="300" y1="240" x2="410" y2="396"/><line class="net-line" x1="300" y1="240" x2="410" y2="396"/><path class="net-cut" d="M346 309l18 18m0-18l-18 18"/></g>
+<g class="net-link" role="button" tabindex="0" aria-pressed="false" aria-label="Cut the link from R4 to your systems" data-a="r4" data-b="sys" data-cost="10"><line class="net-hit" x1="410" y1="84" x2="538" y2="240"/><line class="net-line" x1="410" y1="84" x2="538" y2="240"/><path class="net-cut" d="M465 153l18 18m0-18l-18 18"/></g>
+<g class="net-link" role="button" tabindex="0" aria-pressed="false" aria-label="Cut the link from R5 to your systems" data-a="r5" data-b="sys" data-cost="10"><line class="net-hit" x1="410" y1="396" x2="538" y2="240"/><line class="net-line" x1="410" y1="396" x2="538" y2="240"/><path class="net-cut" d="M465 309l18 18m0-18l-18 18"/></g>
+<path class="net-route" id="net-route" pathLength="1" aria-hidden="true" d="M62 240L190 84L410 84L538 240"/><g id="net-packets" aria-hidden="true"></g>
+<g class="net-node on" data-node="site" aria-hidden="true"><rect x="37" y="215" width="50" height="50" rx="5"/><text class="net-end" text-anchor="start" y="290"><tspan x="4">Your</tspan><tspan x="4" dy="23">sites</tspan></text></g>
+<g class="net-node on" data-node="r1" aria-hidden="true"><circle cx="190" cy="84" r="25"/><text text-anchor="middle" x="190" y="84" dy=".35em">R1</text></g>
+<g class="net-node" data-node="r2" aria-hidden="true"><circle cx="190" cy="396" r="25"/><text text-anchor="middle" x="190" y="396" dy=".35em">R2</text></g>
+<g class="net-node" data-node="r3" aria-hidden="true"><circle cx="300" cy="240" r="25"/><text text-anchor="middle" x="300" y="240" dy=".35em">R3</text></g>
+<g class="net-node on" data-node="r4" aria-hidden="true"><circle cx="410" cy="84" r="25"/><text text-anchor="middle" x="410" y="84" dy=".35em">R4</text></g>
+<g class="net-node" data-node="r5" aria-hidden="true"><circle cx="410" cy="396" r="25"/><text text-anchor="middle" x="410" y="396" dy=".35em">R5</text></g>
+<g class="net-node on" data-node="sys" aria-hidden="true"><rect x="513" y="215" width="50" height="50" rx="5"/><text class="net-end" text-anchor="end" y="290"><tspan x="596">Your</tspan><tspan x="596" dy="23">systems</tspan></text></g>
+</svg>
+<figcaption class="model-caption"><span id="net-status" aria-live="polite"><strong>Cut any link</strong><span>Good planning means there is another way through.</span></span><button type="button" class="net-reset" id="net-reset" disabled>Restore all</button></figcaption>
 </figure>
 </div>
 <div class="wrap">
@@ -321,22 +324,75 @@ h1 em{font-style:normal;color:var(--accent)}
 </main>
 <script>
 (() => {
-  const layers={
-    governance:["Governance","Standards, lifecycle planning, documentation and access policy."],
-    network:["Network","LAN/WAN, routing, switching, wireless, segmentation and VPNs."],
-    endpoints:["Endpoints","Windows and macOS provisioning, MDM, deployment and inventory."],
-    systems:["Systems","Server infrastructure, virtualization, backup and monitoring."]
-  };
-  const layerButtons=[...document.querySelectorAll("[data-layer]")];
-  const planes=[...document.querySelectorAll("[data-plane]")];
-  const caption=document.getElementById("model-caption");
-  layerButtons.forEach(button=>button.addEventListener("click",()=>{
-    const key=button.dataset.layer;
-    layerButtons.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
-    planes.forEach(p=>p.classList.toggle("active",p.dataset.plane===key));
-    caption.querySelector("strong").textContent=layers[key][0];
-    caption.querySelector("span").textContent=layers[key][1];
+  const net=document.querySelector(".net"),route=document.getElementById("net-route"),packets=document.getElementById("net-packets");
+  const netLinks=[...net.querySelectorAll(".net-link")],netNodes=[...net.querySelectorAll(".net-node")];
+  const netStatus=document.getElementById("net-status"),netReset=document.getElementById("net-reset");
+  const calm=window.matchMedia("(prefers-reduced-motion: reduce)");
+  const isCut=l=>l.getAttribute("aria-pressed")==="true";
+  const centre=Object.fromEntries(netNodes.map(n=>{
+    const s=n.firstElementChild,g=k=>+s.getAttribute(k);
+    return [n.dataset.node,s.tagName==="rect"?[g("x")+25,g("y")+25]:[g("cx"),g("cy")]];
   }));
+  // Lowest-cost path from the sites to the systems (Dijkstra), or null when nothing connects them.
+  const findRoute=()=>{
+    const best={site:{cost:0,path:["site"]}},done=new Set();
+    for(;;){
+      const at=Object.keys(best).filter(k=>!done.has(k)).sort((a,b)=>best[a].cost-best[b].cost)[0];
+      if(!at)return null;
+      if(at==="sys")return best[at].path;
+      done.add(at);
+      for(const l of netLinks){
+        const {a,b,cost}=l.dataset;
+        if(isCut(l)||(a!==at&&b!==at))continue;
+        const next=a===at?b:a,total=best[at].cost+Number(cost);
+        if(!best[next]||total<best[next].cost)best[next]={cost:total,path:[...best[at].path,next]};
+      }
+    }
+  };
+  let frame=0,shown="";
+  // Four packets cross once, in under five seconds; then the model stays still.
+  const send=()=>{
+    cancelAnimationFrame(frame);packets.replaceChildren();
+    if(calm.matches||!shown)return;
+    const length=route.getTotalLength(),start=performance.now()+450;
+    const dots=[0,1,2,3].map(()=>{const c=document.createElementNS("http://www.w3.org/2000/svg","circle");c.setAttribute("r",6);c.style.display="none";packets.append(c);return c;});
+    const step=now=>{
+      let busy=false;
+      dots.forEach((dot,i)=>{
+        const t=(now-start-i*600)/1900;
+        if(t<1)busy=true;
+        dot.style.display=t>0&&t<1?"":"none";
+        if(t>0&&t<1){const p=route.getPointAtLength(length*t);dot.setAttribute("cx",p.x);dot.setAttribute("cy",p.y);}
+      });
+      if(busy)frame=requestAnimationFrame(step);
+    };
+    frame=requestAnimationFrame(step);
+  };
+  const updateNet=()=>{
+    const path=findRoute(),cuts=netLinks.filter(isCut).length,key=path?path.join():"";
+    netNodes.forEach(n=>n.classList.toggle("on",!!path&&path.includes(n.dataset.node)));
+    netReset.disabled=!cuts;
+    const [title,text]=!path?["Everyone stops","This is the outage that planning has to prevent."]
+      :cuts?["Staff keep working",`Traffic now goes via ${path.slice(1,-1).map(n=>n.toUpperCase()).join(", ").replace(/, (?=[^,]*$)/," and ")}.`]
+      :["Cut any link","Good planning means there is another way through."];
+    netStatus.querySelector("strong").textContent=title;
+    netStatus.querySelector("span").textContent=text;
+    if(key===shown)return;
+    shown=key;
+    route.style.display=path?"":"none";
+    if(path){
+      route.setAttribute("d","M"+path.map(n=>centre[n].join(" ")).join("L"));
+      if(!calm.matches)route.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:600,easing:"cubic-bezier(.23,1,.32,1)"});
+    }
+    send();
+  };
+  const toggleLink=l=>{l.setAttribute("aria-pressed",String(!isCut(l)));updateNet();};
+  netLinks.forEach(l=>{
+    l.addEventListener("click",()=>toggleLink(l));
+    l.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggleLink(l);}});
+  });
+  netReset.addEventListener("click",()=>{netLinks.forEach(l=>l.setAttribute("aria-pressed","false"));updateNet();});
+  updateNet();
   const stages={
     intake:["Received","Message identified","Associate this sample message with its clinic and prepare a preview for staff."],
     review:["Staff review","Human verification","Review the fictional message preview, confirm context and categorize the request."],
