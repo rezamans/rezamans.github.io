@@ -9,7 +9,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
 <title>Reza Mansouri — Enterprise IT Leadership</title>
 <style>
-:root{color-scheme:dark;--ink:#0a1118;--deep:#0b141d;--surface:#111e28;--text:#f6f8f7;--muted:#a5b4bf;--accent:#76e0d0;--line:#293944;--light:#edeee8;--darktext:#16262d;--darkmuted:#52636a;--max:1240px;--ease:cubic-bezier(.2,.75,.25,1)}
+:root{color-scheme:dark;--ink:#0a1118;--deep:#0b141d;--surface:#111e28;--text:#f6f8f7;--muted:#a5b4bf;--accent:#76e0d0;--line:#293944;--light:#edeee8;--darktext:#16262d;--darkmuted:#52636a;--max:1240px;--ease:cubic-bezier(.2,.75,.25,1);--spring:linear(0,0.062,0.204,0.378,0.55,0.701,0.823,0.914,0.977,1.016,1.037,1.045,1.045,1.04,1.032,1.024,1.016,1.01,1.005,1.002,1,0.999,0.998,0.998,1)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:28px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ink);color:var(--text);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-wrap:break-word}
@@ -40,8 +40,8 @@ h1{font-size:clamp(3.25rem,6vw,6.25rem);line-height:.99;letter-spacing:-.068em;m
 h1 em{font-style:normal;color:var(--accent)}
 .hero-copy .lead{font-size:clamp(1.04rem,1.6vw,1.19rem);line-height:1.72;margin-top:27px;max-width:590px}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;align-items:center}
-.btn{display:inline-flex;min-height:49px;align-items:center;justify-content:center;gap:10px;border:1px solid transparent;border-radius:6px;padding:12px 19px;background:var(--accent);color:#081b1a;font-weight:720;line-height:1.3;transition:transform .22s var(--ease),background .22s,color .22s,border-color .22s}
-.btn:hover{background:#a3f2e6;transform:translateY(-2px)}.btn.secondary{background:transparent;color:var(--text);border-color:#50626a}.btn.secondary:hover{border-color:var(--accent);color:var(--accent);background:#76e0d00b}
+.btn{display:inline-flex;min-height:49px;align-items:center;justify-content:center;gap:10px;border:1px solid transparent;border-radius:6px;padding:12px 19px;background:var(--accent);color:#081b1a;font-weight:720;line-height:1.3}
+.btn,.nav-contact{transition:transform .55s var(--spring),background .22s,color .22s,border-color .22s}.btn:hover{background:#a3f2e6}@media(hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-3px)}}.btn:active,.nav-contact:active{transform:scale(.95);transition-duration:.12s,.22s,.22s,.22s;transition-timing-function:var(--ease)}.btn.secondary{background:transparent;color:var(--text);border-color:#50626a}.btn.secondary:hover{border-color:var(--accent);color:var(--accent);background:#76e0d00b}
 .arrow{font-size:1.05em;line-height:1}
 .hero-model{position:relative;min-width:0;align-self:stretch;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(145deg,#111f294d,#0a131b33);border:1px solid #344b5566;border-radius:14px;padding:18px 18px 16px;overflow:hidden}
 .model-header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:6px 7px;font-size:.8rem;color:var(--muted)}
@@ -88,9 +88,10 @@ h1 em{font-style:normal;color:var(--accent)}
 .wave-mark{display:flex;align-items:center;gap:2px;width:25px;height:22px;justify-content:center}
 .wave-mark i{display:block;width:3px;height:var(--h);border-radius:2px;background:var(--accent)}
 .preview-label{color:#9bb2bb;font-size:.72rem;text-align:right}
-.workflow-tabs{display:flex;gap:4px;padding:12px 12px 0}
-.workflow-tabs button{flex:1;min-width:0;border:1px solid #354955;background:#111f2b;border-radius:5px;padding:8px 4px;font-size:.77rem;color:#becdd3;font-weight:600;min-height:40px}
-.workflow-tabs button[aria-pressed="true"]{border-color:var(--accent);color:#c2fff3;background:#1b383b}
+.workflow-tabs{--pad:12px;position:relative;display:flex;gap:4px;padding:var(--pad) var(--pad) 0}
+.workflow-tabs::before{content:"";box-sizing:border-box;position:absolute;z-index:1;top:var(--pad);bottom:0;left:var(--pad);width:calc((100% - 2*var(--pad) - 8px)/3);border:1px solid var(--accent);border-radius:5px;background:#1b383b;transform:translateX(calc(var(--step,0)*(100% + 4px)));transition:transform .55s var(--spring);pointer-events:none}
+.workflow-tabs button{flex:1;min-width:0;border:1px solid #354955;background:#111f2b;border-radius:5px;padding:8px 4px;font-size:.77rem;color:#becdd3;font-weight:600;min-height:40px;transition:color .2s}
+.workflow-tabs button span{position:relative;z-index:2}.workflow-tabs button[aria-pressed="true"]{color:#c2fff3}
 .workflow-tabs button:hover{border-color:var(--accent)}.workflow-tabs button:focus-visible{outline-offset:1px}
 .preview-body{padding:13px;display:grid;grid-template-columns:.8fr 1.2fr;gap:10px;min-height:235px}
 .queue{background:#111f2b;border:1px solid #293d49;border-radius:6px;min-width:0;padding:10px}
@@ -108,8 +109,8 @@ h1 em{font-style:normal;color:var(--accent)}
 .project-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin-top:20px}
 .project{min-width:0;display:flex;flex-direction:column;padding:25px;border:1px solid #33454f;background:#101d26;border-radius:10px}
 .project .project-visual{height:clamp(190px,22vw,320px);display:flex;align-items:center;justify-content:center;min-width:0;background:#070d13;border:1px solid #2e414e;border-radius:7px;overflow:hidden;margin-bottom:25px}
-.project .project-visual img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .35s var(--ease)}
-.project-visual:hover img{transform:scale(1.02)}
+.project .project-visual img{display:block;width:100%;height:100%;object-fit:contain}
+.project-visual{transition:transform .7s var(--spring)}.project-visual.tilting{transition:transform .12s ease-out}
 .project h3{font-size:clamp(1.8rem,3vw,2.35rem);font-weight:650;margin-bottom:12px}
 .project p{font-size:.97rem;line-height:1.65}
 .project .note{font-size:.82rem;color:#b3c0c5;margin-top:14px;line-height:1.5;border-top:1px solid #33454f;padding-top:14px}
@@ -158,9 +159,9 @@ h1 em{font-style:normal;color:var(--accent)}
 @media (min-width:900px){.reveal.is-pending{opacity:0;transform:translateY(18px);transition:opacity .62s var(--ease),transform .62s var(--ease)}.reveal.is-pending.in{opacity:1;transform:none}}
 @media(max-width:1020px){.wrap{width:min(calc(100% - 64px),var(--max))}.nav-links{gap:18px}.hero{gap:22px;min-height:0;padding:65px 0 38px}.hero h1{font-size:clamp(3.2rem,6.4vw,5.5rem)}.hero-model{padding:12px}.featured{gap:24px;padding:28px}.approach-grid{gap:45px}.section{padding:84px 0}}
 @media(max-width:780px){.wrap{width:calc(100% - 40px)}.nav-inner{flex-wrap:wrap;min-height:0;padding:15px 0;gap:15px}.brand{font-size:.94rem}.mark{width:36px;height:36px}.brand small{font-size:.66rem}.nav-links{width:auto;margin-left:auto;gap:14px;font-size:.82rem;flex-wrap:wrap}.nav-contact{padding:8px 10px}.hero{grid-template-columns:1fr;padding:50px 0 28px;gap:35px}.hero h1{font-size:clamp(3.2rem,10.1vw,5.8rem)}.eyebrow{margin-bottom:20px;font-size:.79rem}.hero-copy .lead{margin-top:20px}.hero-model{align-self:auto;min-height:0;padding:16px}.facts{padding-bottom:32px}.fact{padding:20px 11px 0 0}.fact+.fact{padding-left:10px}.fact strong{font-size:1.17rem}.fact span{font-size:.75rem}.section{padding:65px 0}.section-top{display:block;margin-bottom:27px}.section-top p{margin-top:15px;font-size:.98rem}.section-label{font-size:.82rem;margin-bottom:10px}.featured{grid-template-columns:1fr;gap:27px;padding:23px}.featured h3{font-size:2.65rem}.project-grid{grid-template-columns:1fr;gap:15px;margin-top:15px}.project{padding:20px}.project .project-visual{height:auto;min-height:170px;max-height:none;aspect-ratio:16/10}.project .project-visual.tab{aspect-ratio:2.35/1;min-height:0}.practice-row{grid-template-columns:1fr;gap:11px;padding:24px 0}.practice-row h3{font-size:1.6rem}.practice-row p{font-size:.98rem}.approach-grid{grid-template-columns:1fr;gap:30px}.stack-note{margin-top:22px}.highlights{grid-template-columns:1fr}.contact-section{padding:65px 0 34px}.contact-band{grid-template-columns:1fr;gap:22px;padding-top:28px}.contact-actions{justify-content:flex-start}.footer{flex-wrap:wrap;gap:15px;align-items:start}.footer-links{gap:15px}}
-@media(max-width:430px){.wrap{width:calc(100% - 32px)}.nav-inner{gap:14px}.nav-links{width:100%;justify-content:space-between;gap:8px}.nav-contact{padding:7px 9px}.hero{padding-top:43px;gap:26px}.hero h1{font-size:clamp(2.85rem,11.3vw,4.4rem)}.hero-copy .lead{font-size:1rem}.actions{margin-top:23px;gap:9px}.btn{padding:11px 14px;font-size:.91rem}.hero-model{padding:10px}.model-header{padding:5px 3px}.model-header span{font-size:.67rem}.model-caption{font-size:.78rem;padding-inline:2px}.fact strong{font-size:1.05rem}.fact span{font-size:.7rem}.fact{padding-right:7px}.fact+.fact{padding-left:8px}.featured{padding:18px}.preview-body{grid-template-columns:1fr;padding:10px;min-height:0}.queue{display:none}.detail{min-height:157px}.preview-top{padding:10px}.preview-label{font-size:.65rem}.workflow-tabs{padding:10px 10px 0}.featured h3{font-size:2.3rem}.project{padding:17px}.tags{gap:6px 8px}.tags span:not(:last-child)::after{margin-left:8px}.footer-links{gap:12px}}
+@media(max-width:430px){.wrap{width:calc(100% - 32px)}.nav-inner{gap:14px}.nav-links{width:100%;justify-content:space-between;gap:8px}.nav-contact{padding:7px 9px}.hero{padding-top:43px;gap:26px}.hero h1{font-size:clamp(2.85rem,11.3vw,4.4rem)}.hero-copy .lead{font-size:1rem}.actions{margin-top:23px;gap:9px}.btn{padding:11px 14px;font-size:.91rem}.hero-model{padding:10px}.model-header{padding:5px 3px}.model-header span{font-size:.67rem}.model-caption{font-size:.78rem;padding-inline:2px}.fact strong{font-size:1.05rem}.fact span{font-size:.7rem}.fact{padding-right:7px}.fact+.fact{padding-left:8px}.featured{padding:18px}.preview-body{grid-template-columns:1fr;padding:10px;min-height:0}.queue{display:none}.detail{min-height:157px}.preview-top{padding:10px}.preview-label{font-size:.65rem}.workflow-tabs{--pad:10px}.featured h3{font-size:2.3rem}.project{padding:17px}.tags{gap:6px 8px}.tags span:not(:last-child)::after{margin-left:8px}.footer-links{gap:12px}}
 @media(max-width:365px){.facts{grid-template-columns:1fr 1fr;row-gap:13px}.fact:last-child{border-left:0;padding-left:0;grid-column:1/-1;padding-top:0}.nav-links{font-size:.76rem}.nav-contact{padding:7px}.hero h1{font-size:2.85rem}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.reveal.is-pending{opacity:1!important;transform:none!important}.project-visual:hover img,.btn:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.reveal.is-pending{opacity:1!important;transform:none!important}.btn:hover,.btn:active,.nav-contact:active{transform:none}}
 </style>
 </head>
 <body>
@@ -234,9 +235,9 @@ h1 em{font-style:normal;color:var(--accent)}
 <div class="voice-preview">
 <div class="preview-top"><div class="preview-brand"><span class="wave-mark" aria-hidden="true"><i style="--h:9px"></i><i style="--h:17px"></i><i style="--h:22px"></i><i style="--h:13px"></i><i style="--h:7px"></i></span>VoiceCore AI</div><span class="preview-label">Illustrative workflow</span></div>
 <div class="workflow-tabs" role="group" aria-label="Example workflow stages">
-<button type="button" data-step="intake" aria-pressed="true">Intake</button>
-<button type="button" data-step="review" aria-pressed="false">Review</button>
-<button type="button" data-step="followup" aria-pressed="false">Follow-up</button>
+<button type="button" data-step="intake" aria-pressed="true"><span>Intake</span></button>
+<button type="button" data-step="review" aria-pressed="false"><span>Review</span></button>
+<button type="button" data-step="followup" aria-pressed="false"><span>Follow-up</span></button>
 </div>
 <div class="preview-body">
 <div class="queue" aria-label="Fictional message queue">
@@ -279,11 +280,12 @@ h1 em{font-style:normal;color:var(--accent)}
 <div class="section-top reveal"><div><div class="section-label">Expertise</div><h2>Core Practice Areas.</h2></div><p>End-to-end enterprise IT leadership and engineering, with practical experience across the infrastructure stack.</p></div>
 <div class="practice-table">
 <article class="practice-row reveal"><div><h3>IT Leadership &amp; Strategy</h3></div><div><p>Build scalable technology operating models, strategic roadmaps, governance, lifecycle plans and vendor relationships.</p><div class="tags"><span>Operating models</span><span>IT governance</span><span>Roadmaps</span><span>Vendor management</span></div></div></article>
-<article class="practice-row reveal"><div><h3>Network Administration</h3></div><div><p>Design, administer and troubleshoot enterprise LAN/WAN, switching, routing, firewalls, VPNs and wireless networks.</p><div class="tags"><span>Cisco routing &amp; switching</span><span>Firewalls</span><span>VPN</span><span>Wireless infrastructure</span></div></div></article>
-<article class="practice-row reveal"><div><h3>Endpoint Management &amp; Automation</h3></div><div><p>Standardize device provisioning, application deployment and centralized inventory across Windows and macOS; automate repeatable workflows.</p><div class="tags"><span>Jamf Pro</span><span>MDM</span><span>PowerShell</span><span>Windows</span><span>macOS</span></div></div></article>
-<article class="practice-row reveal"><div><h3>Infrastructure &amp; Systems Management</h3></div><div><p>Manage server and virtualization environments, identity, backups and ongoing monitoring to support reliable operations.</p><div class="tags"><span>Windows Server</span><span>Active Directory</span><span>VMware vSphere</span><span>Linux</span><span>Monitoring</span></div></div></article>
+<article class="practice-row reveal"><div><h3>Network Administration</h3></div><div><p>Design, administer and troubleshoot enterprise LAN/WAN, switching, routing, firewalls, VPNs and wireless networks.</p><div class="tags"><span>Cisco</span><span>MikroTik</span><span>Fortinet</span><span>VPN</span><span>Enterprise Wi-Fi</span><span>Radio links</span><span>Satellite equipment</span></div></div></article>
+<article class="practice-row reveal"><div><h3>Endpoint Management &amp; Automation</h3></div><div><p>Standardize device provisioning, application deployment and centralized inventory across Windows and macOS; automate repeatable workflows.</p><div class="tags"><span>Jamf Pro</span><span>Microsoft Intune</span><span>PowerShell</span><span>Windows</span><span>macOS</span></div></div></article>
+<article class="practice-row reveal"><div><h3>Infrastructure &amp; Systems Management</h3></div><div><p>Manage server and virtualization environments, identity, backups and ongoing monitoring to support reliable operations.</p><div class="tags"><span>Windows Server</span><span>Active Directory</span><span>VMware vSphere</span><span>Linux</span><span>Microsoft 365</span><span>Google Workspace</span></div></div></article>
+<article class="practice-row reveal"><div><h3>Security, Backup &amp; Recovery</h3></div><div><p>Run enterprise endpoint protection, security operations and monitoring, with backup and recovery planned before they are needed.</p><div class="tags"><span>Kaspersky</span><span>McAfee</span><span>Symantec</span><span>ESET</span><span>SentinelOne</span><span>SOC</span><span>Monitoring</span><span>Veeam</span><span>Acronis</span></div></div></article>
 </div>
-<div class="cred-line reveal" id="experience"><span class="cred-mark" aria-hidden="true">✓</span><div><strong>Google Workspace Administrator Professional Certificate</strong><br>Security incident investigation with SentinelOne · Centralized IT support and inventory</div></div>
+<div class="cred-line reveal" id="experience"><span class="cred-mark" aria-hidden="true">✓</span><div><strong>CCNP · CCNA · MCSE · Jamf 100 &amp; 200</strong><br>Google Workspace Administrator Professional Certificate</div></div>
 </div>
 </section>
 <section class="section approach" id="values">
@@ -307,7 +309,7 @@ h1 em{font-style:normal;color:var(--accent)}
 <div class="highlights">
 <article class="highlight reveal"><h3>IT Request Intake &amp; Synchronization</h3><p>A scheduled intake workflow with layered duplicate detection to keep IT requests organized.</p><span class="context">Described workflow · no outcome claimed</span></article>
 <article class="highlight reveal"><h3>12-Month Multi-site IT Roadmap</h3><p>A phased approach being developed around stabilization, governance, lifecycle standardization and resilience.</p><div class="phase-track" aria-label="Planned phases"><span>Stabilization</span><span>Governance</span><span>Lifecycle</span><span>Resilience</span></div><span class="context">In development · planned phases, not results</span></article>
-<article class="highlight reveal"><h3>SentinelOne Complete + NinjaOne RMM</h3><p>Integration of endpoint protection and remote management, reported in a public post.</p></article>
+<article class="highlight reveal"><h3>Endpoint Protection + Remote Management</h3><p>Integration of two separate platforms, reported in a public post.</p></article>
 <article class="highlight reveal"><h3>Google Workspace Administration</h3><p>Hands-on administration and completion of the Google Workspace Administrator Professional Certificate.</p></article>
 </div>
 </div>
@@ -399,21 +401,41 @@ h1 em{font-style:normal;color:var(--accent)}
     followup:["Follow-up","Track the next action","A staff member handles the callback or follow-up and records the result."]
   };
   const stageButtons=[...document.querySelectorAll("[data-step]")];
-  stageButtons.forEach(button=>button.addEventListener("click",()=>{
+  const stillness=window.matchMedia("(prefers-reduced-motion: reduce)");
+  stageButtons.forEach((button,index)=>button.addEventListener("click",()=>{
+    if(button.getAttribute("aria-pressed")==="true")return;
+    button.parentElement.style.setProperty("--step",index);
     stageButtons.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
     const [status,heading,description]=stages[button.dataset.step];
     document.getElementById("voice-status").textContent=status;
     document.getElementById("voice-heading").textContent=heading;
     document.getElementById("voice-text").textContent=description;
+    if(!stillness.matches)["voice-status","voice-heading","voice-text"].forEach((id,i)=>document.getElementById(id).animate(
+      [{opacity:0,transform:"translateY(5px)"},{opacity:1,transform:"none"}],{duration:240,delay:i*40,fill:"backwards",easing:"cubic-bezier(.23,1,.32,1)"}));
   }));
   if("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && window.innerWidth>=900){
     const observer=new IntersectionObserver(entries=>{
-      for(const entry of entries)if(entry.isIntersecting){entry.target.classList.add("in");observer.unobserve(entry.target);}
+      entries.filter(entry=>entry.isIntersecting).forEach((entry,i)=>{
+        entry.target.style.transitionDelay=`${Math.min(i,5)*70}ms`;
+        entry.target.classList.add("in");observer.unobserve(entry.target);
+      });
     },{threshold:.08});
     document.querySelectorAll(".reveal").forEach(el=>{
       if(el.getBoundingClientRect().top>window.innerHeight+60){el.classList.add("is-pending");observer.observe(el);}
     });
   }
+  // Project screenshots lean toward the mouse, five degrees at most, and spring back.
+  if(window.matchMedia("(hover: hover) and (pointer: fine)").matches)document.querySelectorAll(".project-visual").forEach(card=>{
+    let box;
+    card.addEventListener("pointerenter",()=>{box=card.getBoundingClientRect();});
+    card.addEventListener("pointermove",e=>{
+      if(stillness.matches||!box)return;
+      const part=(at,start,size)=>Math.max(-.5,Math.min(.5,(at-start)/size-.5));
+      card.classList.add("tilting");
+      card.style.transform=`perspective(900px) rotateX(${-10*part(e.clientY,box.top,box.height)}deg) rotateY(${10*part(e.clientX,box.left,box.width)}deg)`;
+    });
+    card.addEventListener("pointerleave",()=>{card.classList.remove("tilting");card.style.transform="";});
+  });
 })();
 </script>
 </body>
